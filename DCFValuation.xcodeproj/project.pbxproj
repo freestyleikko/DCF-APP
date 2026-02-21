@@ -25,7 +25,6 @@
 		1A2B3C00000000000000003F /* MetricRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C00000000000000001F; };
 		1A2B3C000000000000000040 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C000000000000000020; };
 		1A2B3C000000000000000041 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A2B3C000000000000000021; };
-		1A2B3C000000000000000042 /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1A2B3C000000000000000022; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -228,7 +227,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				1A2B3C000000000000000041 /* Assets.xcassets in Resources */,
-				1A2B3C000000000000000042 /* Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
