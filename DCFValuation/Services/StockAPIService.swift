@@ -46,10 +46,8 @@ actor StockAPIService {
 
             try parseQuoteSummary(result: result, into: &model)
 
-        } catch let error as APIError {
-            throw error
         } catch {
-            // ネットワークエラーの場合、モックデータで代替
+            // HTTPエラー(401等)・ネットワークエラーはモックデータで代替
             model = generateMockData(code: code)
         }
 
