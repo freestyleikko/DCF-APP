@@ -25,6 +25,12 @@
 		1A2B3C00000000000000003F /* MetricRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C00000000000000001F; };
 		1A2B3C000000000000000040 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C000000000000000020; };
 		1A2B3C000000000000000041 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A2B3C000000000000000021; };
+		1A2B3C000000000000000042 /* ActivistModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C000000000000000024; };
+		1A2B3C000000000000000043 /* ActivistDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C000000000000000025; };
+		1A2B3C000000000000000044 /* ActivistAggregator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C000000000000000026; };
+		1A2B3C000000000000000045 /* ActivistViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C000000000000000027; };
+		1A2B3C000000000000000046 /* ActivistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C000000000000000028; };
+		1A2B3C000000000000000047 /* ActivistCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C000000000000000029; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -48,6 +54,12 @@
 		1A2B3C000000000000000021 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1A2B3C000000000000000022 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1A2B3C000000000000000023 /* DCFValuation.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DCFValuation.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A2B3C000000000000000024 /* ActivistModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivistModels.swift; sourceTree = "<group>"; };
+		1A2B3C000000000000000025 /* ActivistDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivistDatabase.swift; sourceTree = "<group>"; };
+		1A2B3C000000000000000026 /* ActivistAggregator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivistAggregator.swift; sourceTree = "<group>"; };
+		1A2B3C000000000000000027 /* ActivistViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivistViewModel.swift; sourceTree = "<group>"; };
+		1A2B3C000000000000000028 /* ActivistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivistView.swift; sourceTree = "<group>"; };
+		1A2B3C000000000000000029 /* ActivistCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivistCards.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -106,6 +118,7 @@
 				1A2B3C000000000000000012 /* StockData.swift */,
 				1A2B3C000000000000000013 /* DCFModels.swift */,
 				1A2B3C000000000000000014 /* PeerStock.swift */,
+				1A2B3C000000000000000024 /* ActivistModels.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -116,6 +129,8 @@
 				1A2B3C000000000000000015 /* StockAPIService.swift */,
 				1A2B3C000000000000000016 /* DCFCalculator.swift */,
 				1A2B3C000000000000000017 /* IndustryDatabase.swift */,
+				1A2B3C000000000000000026 /* ActivistAggregator.swift */,
+				1A2B3C000000000000000025 /* ActivistDatabase.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -124,6 +139,7 @@
 			isa = PBXGroup;
 			children = (
 				1A2B3C000000000000000018 /* DCFViewModel.swift */,
+				1A2B3C000000000000000027 /* ActivistViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -136,6 +152,7 @@
 				1A2B3C00000000000000001B /* ResultsView.swift */,
 				1A2B3C00000000000000001C /* DCFAnalysisView.swift */,
 				1A2B3C00000000000000001D /* PeerComparisonView.swift */,
+				1A2B3C000000000000000028 /* ActivistView.swift */,
 				1A2B3C00000000000000000A /* Components */,
 			);
 			path = Views;
@@ -146,6 +163,7 @@
 			children = (
 				1A2B3C00000000000000001E /* ScenarioCard.swift */,
 				1A2B3C00000000000000001F /* MetricRow.swift */,
+				1A2B3C000000000000000029 /* ActivistCards.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -254,6 +272,12 @@
 				1A2B3C00000000000000003E /* ScenarioCard.swift in Sources */,
 				1A2B3C00000000000000003F /* MetricRow.swift in Sources */,
 				1A2B3C000000000000000040 /* Extensions.swift in Sources */,
+				1A2B3C000000000000000042 /* ActivistModels.swift in Sources */,
+				1A2B3C000000000000000043 /* ActivistDatabase.swift in Sources */,
+				1A2B3C000000000000000044 /* ActivistAggregator.swift in Sources */,
+				1A2B3C000000000000000045 /* ActivistViewModel.swift in Sources */,
+				1A2B3C000000000000000046 /* ActivistView.swift in Sources */,
+				1A2B3C000000000000000047 /* ActivistCards.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
