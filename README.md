@@ -11,6 +11,7 @@
 | 💹 現在株価との乖離率 | 理論株価 vs 現在株価の差を視覚的に表示 |
 | 🏭 業界トレンド反映 | 業種別の成長率・WACC調整を自動適用 |
 | 🏢 同業他社比較 | PER・PBR・EV/EBITDA・ROEなどで業界比較 |
+| 🎯 アクティビスト集計 | アクティビストの日本株投資額・含み益・含み損をファンド別／銘柄別／業種別に集計 |
 | 📱 iPhone/iPad 対応 | ダークモード・レスポンシブ UI |
 
 ---
@@ -55,22 +56,28 @@ DCFValuation/
 ├── Models/
 │   ├── StockData.swift          # 株式・財務データモデル
 │   ├── DCFModels.swift          # DCFシナリオ・仮定モデル
-│   └── PeerStock.swift          # 同業他社比較モデル
+│   ├── PeerStock.swift          # 同業他社比較モデル
+│   └── ActivistModels.swift     # アクティビスト保有・集計モデル
 ├── Services/
 │   ├── StockAPIService.swift    # Yahoo Finance API クライアント
 │   ├── DCFCalculator.swift      # DCF計算エンジン
-│   └── IndustryDatabase.swift   # 業界データ・同業他社DB
+│   ├── IndustryDatabase.swift   # 業界データ・同業他社DB
+│   ├── ActivistDatabase.swift   # アクティビスト保有明細DB (大量保有報告書ベース)
+│   └── ActivistAggregator.swift # 投資額・含み損益の集計エンジン
 ├── ViewModels/
-│   └── DCFViewModel.swift       # メイン ViewModel (MVVM)
+│   ├── DCFViewModel.swift       # メイン ViewModel (MVVM)
+│   └── ActivistViewModel.swift  # アクティビスト集計 ViewModel
 ├── Views/
 │   ├── HomeView.swift           # ホーム・検索画面
 │   ├── LoadingView.swift        # ローディング画面
 │   ├── ResultsView.swift        # 結果タブ画面
 │   ├── DCFAnalysisView.swift    # DCF分析タブ
 │   ├── PeerComparisonView.swift # 同業他社比較タブ
+│   ├── ActivistView.swift       # アクティビスト集計画面
 │   └── Components/
 │       ├── ScenarioCard.swift   # シナリオカードUI
-│       └── MetricRow.swift      # 指標行コンポーネント
+│       ├── MetricRow.swift      # 指標行コンポーネント
+│       └── ActivistCards.swift  # アクティビスト集計カード群
 ├── Utils/
 │   └── Extensions.swift         # Swift/SwiftUI拡張
 └── Resources/
@@ -150,6 +157,55 @@ g = ターミナル成長率 (業種別)
 
 ---
 
+## アクティビスト集計（日本株投資額・含み益・含み損）
+
+ホーム画面の「アクティビスト日本株集計」から利用します。
+
+### 集計ロジック
+
+```
+投資額（取得原価） = 保有株数 × 平均取得単価
+現在評価額         = 保有株数 × 現在株価（Yahoo Finance からリアルタイム取得）
+含み損益           = 現在評価額 - 投資額
+含み損益率         = 含み損益 / 投資額 × 100
+```
+
+- **含み益合計** … 含み損益がプラスの銘柄のみの合計
+- **含み損合計** … 含み損益がマイナスの銘柄のみの合計
+- **ネット含み損益** … 全銘柄の合計（含み益 + 含み損）
+
+### 集計軸
+
+| 軸 | 内容 |
+|----|------|
+| ファンド別 | ファンドごとの投資額・評価額・含み益・含み損。タップで保有明細を展開 |
+| 銘柄別 | 同一銘柄を複数ファンドが保有する場合は合算し、加重平均取得単価を算出 |
+| 業種別 | 東証33業種ベースで投資額の構成比と含み損益を表示 |
+| 区分別 | 海外アクティビスト／国内アクティビスト／エンゲージメント型（タップでフィルタ） |
+
+保有明細の 🩺 ボタンから、その銘柄の DCF 分析へ直接ジャンプできます。
+右上の共有ボタンで集計結果を CSV として書き出せます。
+
+### 保有データについて
+
+- 出典: EDINET の**大量保有報告書・変更報告書**（5%ルール）および各ファンドの公表資料
+- 保有株数・保有割合は**直近の報告書提出時点**の数値です
+- 平均取得単価は報告書の「取得資金」と取得期間の株価水準からの**推定値**（UI 上は `*` 印）
+  であるため、含み損益も概算値になります
+- 報告義務のない売買（保有割合1%未満の変動など）は反映されません
+- 現在株価の取得に失敗した銘柄は参考株価で計算します（UI 上は `†` 印）
+
+### 保有データの更新方法
+
+1. `DCFValuation/Services/ActivistDatabase.swift` の `builtIn` を直接編集する、または
+2. アプリの集計画面下部「更新用JSONを書き出す」で `Documents/activist_holdings.json` を生成し、
+   最新の大量保有報告書の内容に編集して保存する（次回読込時に自動反映）
+
+JSON のフォーマットは `ActivistDataSet`（`dataAsOf` / `sourceNote` / `funds` / `holdings`）です。
+`activist_holdings.json` をアプリバンドルに含めた場合もそちらが優先して読み込まれます。
+
+---
+
 ## データソース
 
 - **株価・財務データ**: Yahoo Finance API (`query1.finance.yahoo.com`)
@@ -157,6 +213,8 @@ g = ターミナル成長率 (業種別)
   - API 取得失敗時はビルトイン参照データを使用
 - **業界データ**: アプリ内蔵データベース
 - **同業他社**: 業種別プリセットデータ
+- **アクティビスト保有**: EDINET 大量保有報告書・変更報告書ベースの内蔵データ
+  （`ActivistDatabase.swift` / `Documents/activist_holdings.json` で更新可能）
 
 > ⚠️ 本アプリの計算結果は参考情報です。投資判断は自己責任でお願いします。
 

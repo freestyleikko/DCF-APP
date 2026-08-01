@@ -16,16 +16,17 @@ extension Double {
     }
 
     /// 百万円単位の数値を読みやすい形式に: 1,234百万円 → 12.3億円 など
+    /// (1億円 = 100百万円, 1兆円 = 1,000,000百万円)
     func toMillionsString() -> String {
         if self == 0 { return "--" }
         let absVal = abs(self)
         let sign = self < 0 ? "-" : ""
-        if absVal >= 1_000_000 {   // 1兆以上
+        if absVal >= 1_000_000 {        // 1兆円以上
             return "\(sign)\(String(format: "%.1f", absVal / 1_000_000))兆円"
-        } else if absVal >= 10_000 { // 100億以上
-            return "\(sign)\(String(format: "%.0f", absVal / 10_000))億円"
-        } else if absVal >= 1_000 { // 10億以上
-            return "\(sign)\(String(format: "%.1f", absVal / 1_000))億円"
+        } else if absVal >= 10_000 {    // 100億円以上
+            return "\(sign)\(String(format: "%.0f", absVal / 100))億円"
+        } else if absVal >= 100 {       // 1億円以上
+            return "\(sign)\(String(format: "%.1f", absVal / 100))億円"
         } else {
             return "\(sign)\(String(format: "%.0f", absVal))百万円"
         }

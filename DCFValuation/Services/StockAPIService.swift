@@ -175,6 +175,51 @@ actor StockAPIService {
         }
     }
 
+    // MARK: - 複数銘柄の現在株価をまとめて取得
+    /// アクティビスト保有銘柄などの株価を並列取得する。
+    /// 取得できなかった銘柄はキーを含めないので、呼び出し側で参考株価にフォールバックする。
+    func fetchCurrentPrices(codes: [String]) async -> [String: Double] {
+        let uniqueCodes = Array(Set(codes))
+        var prices: [String: Double] = [:]
+
+        await withTaskGroup(of: (String, Double?).self) { group in
+            for code in uniqueCodes {
+                group.addTask { (code, await Self.fetchLatestPrice(code: code)) }
+            }
+            for await (code, price) in group {
+                if let price, price > 0 { prices[code] = price }
+            }
+        }
+        return prices
+    }
+
+    /// chart エンドポイントから直近株価のみを取得（quoteSummary より軽量・成功率が高い）
+    private static func fetchLatestPrice(code: String) async -> Double? {
+        let urlString = "https://query1.finance.yahoo.com/v8/finance/chart/\(code).T?range=1d&interval=1d"
+        guard let url = URL(string: urlString) else { return nil }
+
+        var request = URLRequest(url: url)
+        request.timeoutInterval = 15
+        request.setValue("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36", forHTTPHeaderField: "User-Agent")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+            guard let http = response as? HTTPURLResponse, http.statusCode == 200 else { return nil }
+
+            let json = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+            guard let chart = json?["chart"] as? [String: Any],
+                  let result = (chart["result"] as? [[String: Any]])?.first,
+                  let meta = result["meta"] as? [String: Any] else { return nil }
+
+            if let price = meta["regularMarketPrice"] as? Double, price > 0 { return price }
+            if let price = meta["previousClose"] as? Double, price > 0 { return price }
+            return nil
+        } catch {
+            return nil
+        }
+    }
+
     // MARK: - Mock Data (API失敗時のフォールバック)
     func generateMockData(code: String) -> StockModel {
         var model = StockModel(code: code)
